@@ -1,7 +1,30 @@
 {
   "name": "animated-bottom-bar",
-  "main": "expo-router/entry",
   "version": "1.0.0",
+  "description": "A beautiful, smooth animated bottom navigation bar for React Native with auto-hide functionality and floating action button",
+  "main": "expo-router/entry",
+  "keywords": [
+    "react-native",
+    "expo",
+    "bottom-navigation",
+    "animated",
+    "floating-action-button",
+    "reanimated",
+    "typescript",
+    "mobile",
+    "ios",
+    "android"
+  ],
+  "author": "Animated Bottom Bar Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/animated-bottom-bar.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/animated-bottom-bar/issues"
+  },
+  "homepage": "https://github.com/yourusername/animated-bottom-bar#readme",
   "scripts": {
     "start": "expo start",
     "reset-project": "node ./scripts/reset-project.js",
