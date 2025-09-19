@@ -1,98 +1,119 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import React from 'react';
+import { StyleSheet, View, TouchableOpacity } from 'react-native';
+import { router } from 'expo-router';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import { DemoList } from '@/components/demo-list';
+import { AnimatedBottomBar } from '@/components/animated-bottom-bar';
+import { FloatingActionButton } from '@/components/floating-action-button';
+import { useScrollDirection } from '@/hooks/use-scroll-direction';
+import { IconSymbol } from '@/components/ui/icon-symbol';
+import { Colors } from '@/constants/theme';
+import { useColorScheme } from '@/hooks/use-color-scheme';
 
 export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+  const { scrollDirection, handleScroll } = useScrollDirection();
+  const colorScheme = useColorScheme();
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
+  const handleAddTask = () => {
+    console.log('Add task pressed');
+  };
+
+  return (
+    <ThemedView style={styles.container}>
+      <ThemedView style={styles.header}>
+        <ThemedText type="title">Animated Bottom Bar</ThemedText>
+        <ThemedText style={styles.subtitle}>
+          Scroll through the list to see the bottom bar hide and show
         </ThemedText>
       </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      
+      <DemoList onScroll={handleScroll} />
+      
+      <AnimatedBottomBar
+        scrollDirection={scrollDirection}
+        backgroundColor={Colors[colorScheme ?? 'light'].background}
+      >
+        <TouchableOpacity
+          style={styles.tabButton}
+          onPress={() => console.log('Home pressed')}
+        >
+          <IconSymbol 
+            size={24} 
+            name="house.fill" 
+            color={Colors[colorScheme ?? 'light'].tint} 
+          />
+          <ThemedText style={styles.tabLabel}>Home</ThemedText>
+        </TouchableOpacity>
+        
+        <TouchableOpacity
+          style={styles.tabButton}
+          onPress={() => router.push('/explore')}
+        >
+          <IconSymbol 
+            size={24} 
+            name="magnifyingglass" 
+            color={Colors[colorScheme ?? 'light'].text} 
+          />
+          <ThemedText style={styles.tabLabel}>Search</ThemedText>
+        </TouchableOpacity>
+        
+        <TouchableOpacity
+          style={styles.tabButton}
+          onPress={() => console.log('Profile pressed')}
+        >
+          <IconSymbol 
+            size={24} 
+            name="person.fill" 
+            color={Colors[colorScheme ?? 'light'].text} 
+          />
+          <ThemedText style={styles.tabLabel}>Profile</ThemedText>
+        </TouchableOpacity>
+        
+        <TouchableOpacity
+          style={styles.tabButton}
+          onPress={() => console.log('Settings pressed')}
+        >
+          <IconSymbol 
+            size={24} 
+            name="gearshape.fill" 
+            color={Colors[colorScheme ?? 'light'].text} 
+          />
+          <ThemedText style={styles.tabLabel}>Settings</ThemedText>
+        </TouchableOpacity>
+      </AnimatedBottomBar>
+      
+      <FloatingActionButton
+        scrollDirection={scrollDirection}
+        onPress={handleAddTask}
+      />
+    </ThemedView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
+  container: {
+    flex: 1,
+  },
+  header: {
+    padding: 20,
+    paddingTop: 60,
+    paddingBottom: 10,
+  },
+  subtitle: {
+    fontSize: 14,
+    opacity: 0.7,
+    marginTop: 8,
+  },
+  tabButton: {
     alignItems: 'center',
-    gap: 8,
+    justifyContent: 'center',
+    flex: 1,
+    paddingVertical: 8,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  tabLabel: {
+    fontSize: 12,
+    marginTop: 4,
   },
 });
